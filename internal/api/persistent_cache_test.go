@@ -4,6 +4,8 @@ import (
 	"os"
 	"testing"
 	"time"
+
+	bolt "go.etcd.io/bbolt"
 )
 
 func TestNewPersistentCache(t *testing.T) {
@@ -227,30 +229,35 @@ func TestPersistentCacheCleanup(t *testing.T) {
 func TestPersistentCacheCleanupPartial(t *testing.T) {
 	defer setupTestEnv(t)()
 
-	// Use a longer TTL for Windows compatibility (Windows timer resolution is ~15ms)
-	cache, err := NewPersistentCache(200 * time.Millisecond)
+	// Set records expiration at write time, so neither entry needs a sleep.
+	cache, err := NewPersistentCache(-time.Minute)
 	if err != nil {
 		t.Fatalf("NewPersistentCache() error = %v", err)
 	}
 	defer cache.Close()
 
-	// Add first entry
 	cache.Set("old-key", "old-value")
-
-	// Wait for first entry to expire
-	time.Sleep(250 * time.Millisecond)
-
-	// Add second entry (fresh)
+	cache.ttl = time.Hour
 	cache.Set("new-key", "new-value")
 
-	// Run cleanup
-	cache.Cleanup()
-
-	// Old entry should be gone, new entry should remain
-	var result string
-	if cache.GetTyped("old-key", &result) {
-		t.Error("expected old-key to be cleaned up")
+	// GetTyped hides expired entries even when Cleanup hasn't removed them.
+	checkOldKey := func(wantPresent bool) {
+		t.Helper()
+		if err := cache.db.View(func(tx *bolt.Tx) error {
+			present := tx.Bucket(cacheBucket).Get([]byte("old-key")) != nil
+			if present != wantPresent {
+				t.Fatalf("old-key present = %v, want %v", present, wantPresent)
+			}
+			return nil
+		}); err != nil {
+			t.Fatal(err)
+		}
 	}
+	checkOldKey(true)
+	cache.Cleanup()
+	checkOldKey(false)
+
+	var result string
 	if !cache.GetTyped("new-key", &result) {
 		t.Error("expected new-key to still exist")
 	}
