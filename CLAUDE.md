@@ -4,7 +4,7 @@ A terminal user interface for viewing Rootly incidents and alerts.
 
 ## Tech Stack
 
-- **Go 1.26.11+**
+- **Go 1.26.12+**
 - **Bubble Tea** - TUI framework (Elm Architecture)
 - **Bubbles** - UI components (text input, spinner, list)
 - **Lipgloss** - Terminal styling
