@@ -31,6 +31,24 @@ jobs:
         with:
           version: latest
 
+  govulncheck:
+    name: Vulnerability scan
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
   test:
     name: Test
     runs-on: ${{ matrix.os }}
