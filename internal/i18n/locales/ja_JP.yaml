@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: デバッグログ
+observability:
+    all_logs:
+        other: すべてのログ
+    bar:
+        filter:
+            other: このサービス・レベル・トレースのみ
+        pause:
+            other: 一時停止
+        range:
+            other: 期間
+        search:
+            other: 検索
+        section:
+            other: 表示切替
+    editor:
+        add_filter:
+            other: フィルターを追加
+        edit_filter:
+            other: 最後のフィルターを編集
+        keys:
+            other: Enter 適用 · Esc キャンセル
+        save:
+            other: 保存するクエリの名前
+        search:
+            other: 検索
+    empty:
+        error:
+            other: 何も読み込まれていません。
+        logs:
+            other: 一致するログはまだありません。新しいログはここに表示されます。
+        range:
+            other: この期間には何もありません。
+        value:
+            other: (空)
+    field:
+        attributes:
+            other: 属性
+        change:
+            other: 変化
+        count:
+            other: 件数
+        details:
+            other: 詳細
+        errors:
+            other: エラー
+        example:
+            other: 例
+        first_seen:
+            other: 初回検出
+        flagged:
+            other: フラグ
+        index:
+            other: インデックス
+        level:
+            other: レベル
+        message:
+            other: メッセージ
+        pattern:
+            other: パターン
+        previous:
+            other: 前回
+        resource:
+            other: リソース
+        service:
+            other: サービス
+        share:
+            other: 割合
+        span:
+            other: スパン
+        time:
+            other: 時刻
+        trace:
+            other: トレース
+        warnings:
+            other: 警告
+    help:
+        clear:
+            other: クエリを消去
+        copy:
+            other: メッセージ、トレース ID、リンクをコピー
+        details:
+            other: 詳細を表示または非表示（J と K でスクロール）
+        edit_filters:
+            other: フィルターを追加、最後を編集、最後を削除
+        ends:
+            other: 先頭行（新着ログを追従）または最終行
+        exclude:
+            other: このサービス、レベル、トレースを除外
+        group:
+            other: サービス、レベル、インデックス別に集計
+        keep:
+            other: このサービス、レベル、トレースのみ表示
+        open:
+            other: 選択項目を Rootly で開く
+        other_tabs:
+            other: 設定 (s) とデバッグログ (l) は他のタブから開きます。
+        pattern_logs:
+            other: 選択したパターンのログを表示
+        pause:
+            other: 一時停止または再開（停止中の新着は待機）
+        range:
+            other: 期間を短くまたは長くする
+        refresh:
+            other: 今すぐ更新
+        rows:
+            other: 次または前の行（最後の行の先で古いログを読み込む）
+        save:
+            other: クエリに名前を付けて保存
+        search:
+            other: クエリを編集（@名前 で保存済みクエリを挿入）
+        section:
+            other: '次または前の表示: ログ、パターン、件数'
+        wrap:
+            other: 長いメッセージを折り返す
+    list:
+        counts:
+            other: '{{.Field}}別のログ · 合計 {{.Count}} 件'
+        logs:
+            other: 新しい順 · エラー {{.Errors}} 件 · 警告 {{.Warnings}} 件
+        patterns:
+            other: 頻度の高いパターン
+    notice:
+        browser_error:
+            other: 'ブラウザを開けませんでした: {{.Error}}'
+        buffer_full:
+            other: この画面に表示できるログは最大 {{.Count}} 件です。さらに遡るにはフィルターを追加してください。
+        ignored_filters:
+            other: 'パターンでは次のフィルターが無視されます: {{.Filters}}'
+        loading_older:
+            other: 古いログを読み込み中...
+        missed:
+            other: ログの到着が読み込みより速くなっています。すべて表示するにはフィルターを追加してください。
+        no_query:
+            other: この行はログのクエリに変換できません。
+        no_value:
+            other: 'この行にはフィルターに使える値がありません: {{.Field}}'
+        nothing_to_copy:
+            other: この行にはコピーできる内容がありません。
+        nothing_to_save:
+            other: 先に検索してからクエリを保存してください。
+        older_empty:
+            other: '{{.From}} から {{.To}} の間にログはありません。もう一度スクロールするとさらに遡ります。'
+        older_error:
+            other: '古いログを読み込めませんでした: {{.Error}}'
+        saved_query:
+            other: 保存しました。検索で @{{.Name}} と入力すると使えます。
+    rows:
+        other: '{{.Count}} 行'
+    section:
+        counts:
+            other: 件数
+        logs:
+            other: ログ
+        patterns:
+            other: パターン
+    state:
+        every:
+            other: '{{.Interval}} ごと'
+        live:
+            other: ライブ
+        new:
+            other: 新着 +{{.Count}}
+        paused:
+            other: 一時停止中
+        retrying:
+            other: 再試行中
+        stopped:
+            other: 停止
+    title:
+        other: ログ
+    too_small:
+        other: ログを表示するには端末を大きくしてください。
+    updated:
+        other: 更新 {{.Time}}
 setup:
     api_endpoint:
         other: APIエンドポイント

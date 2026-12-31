@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Journaux de débogage
+observability:
+    all_logs:
+        other: tous les journaux
+    bar:
+        filter:
+            other: ce service, niveau, trace seulement
+        pause:
+            other: pause
+        range:
+            other: plage
+        search:
+            other: rechercher
+        section:
+            other: vue
+    editor:
+        add_filter:
+            other: Ajouter un filtre
+        edit_filter:
+            other: Modifier le dernier filtre
+        keys:
+            other: Entrée appliquer · Échap annuler
+        save:
+            other: Nom de la requête enregistrée
+        search:
+            other: Rechercher
+    empty:
+        error:
+            other: Rien n'a été chargé.
+        logs:
+            other: Aucun journal correspondant pour l'instant. Les nouveaux apparaîtront ici.
+        range:
+            other: Rien dans cette plage horaire.
+        value:
+            other: (vide)
+    field:
+        attributes:
+            other: Attributs
+        change:
+            other: écart
+        count:
+            other: nombre
+        details:
+            other: Détails
+        errors:
+            other: erreurs
+        example:
+            other: Exemple
+        first_seen:
+            other: vu la première fois
+        flagged:
+            other: signalé
+        index:
+            other: index
+        level:
+            other: niveau
+        message:
+            other: Message
+        pattern:
+            other: motif
+        previous:
+            other: précédent
+        resource:
+            other: Ressource
+        service:
+            other: service
+        share:
+            other: part
+        span:
+            other: span
+        time:
+            other: heure
+        trace:
+            other: trace
+        warnings:
+            other: avertissements
+    help:
+        clear:
+            other: Effacer la requête
+        copy:
+            other: Copier le message, l'ID de trace ou le lien web
+        details:
+            other: Afficher ou masquer les détails ; J et K les font défiler
+        edit_filters:
+            other: Ajouter un filtre, modifier le dernier, retirer le dernier
+        ends:
+            other: Première ligne, qui suit les nouveaux journaux, ou dernière
+        exclude:
+            other: Exclure ce service, ce niveau ou cette trace
+        group:
+            other: Compter par service, niveau ou index
+        keep:
+            other: Garder seulement ce service, ce niveau ou cette trace
+        open:
+            other: Ouvrir la sélection dans Rootly
+        other_tabs:
+            other: La configuration (s) et les journaux de débogage (l) s'ouvrent depuis les autres onglets.
+        pattern_logs:
+            other: Afficher les journaux du motif sélectionné
+        pause:
+            other: Pause ou reprise ; les nouveaux journaux attendent pendant la pause
+        range:
+            other: Plage horaire plus courte ou plus longue
+        refresh:
+            other: Actualiser maintenant
+        rows:
+            other: Ligne suivante ou précédente ; après la dernière, charge les plus anciens
+        save:
+            other: Enregistrer la requête sous un nom
+        search:
+            other: Modifier la requête ; @nom insère une requête enregistrée
+        section:
+            other: 'Vue suivante ou précédente : journaux, motifs, totaux'
+        wrap:
+            other: Renvoyer les longs messages à la ligne
+    list:
+        counts:
+            other: Journaux par {{.Field}} · {{.Count}} au total
+        logs:
+            other: Plus récents d'abord · {{.Errors}} erreurs · {{.Warnings}} avertissements
+        patterns:
+            other: Motifs les plus fréquents
+    notice:
+        browser_error:
+            other: 'Impossible d''ouvrir le navigateur : {{.Error}}'
+        buffer_full:
+            other: Cette vue contient au plus {{.Count}} journaux. Ajoutez un filtre pour remonter plus loin.
+        ignored_filters:
+            other: 'Les motifs ignorent ces filtres : {{.Filters}}'
+        loading_older:
+            other: Chargement des journaux plus anciens...
+        missed:
+            other: Les journaux arrivent plus vite qu'ils ne peuvent être chargés. Ajoutez un filtre pour tous les voir.
+        no_query:
+            other: Cette ligne ne peut pas être convertie en requête.
+        no_value:
+            other: 'Cette ligne n''a pas de valeur à filtrer : {{.Field}}'
+        nothing_to_copy:
+            other: Cette ligne n'a rien à copier.
+        nothing_to_save:
+            other: Lancez d'abord une recherche, puis enregistrez la requête.
+        older_empty:
+            other: Aucun journal entre {{.From}} et {{.To}}. Faites défiler à nouveau pour remonter plus loin.
+        older_error:
+            other: 'Impossible de charger les journaux plus anciens : {{.Error}}'
+        saved_query:
+            other: Enregistré. Tapez @{{.Name}} dans une recherche pour l'utiliser.
+    rows:
+        other: '{{.Count}} lignes'
+    section:
+        counts:
+            other: Totaux
+        logs:
+            other: Journaux
+        patterns:
+            other: Motifs
+    state:
+        every:
+            other: toutes les {{.Interval}}
+        live:
+            other: en direct
+        new:
+            other: +{{.Count}} nouveaux
+        paused:
+            other: en pause
+        retrying:
+            other: nouvel essai
+        stopped:
+            other: arrêté
+    title:
+        other: JOURNAUX
+    too_small:
+        other: Agrandissez le terminal pour voir les journaux.
+    updated:
+        other: actualisé à {{.Time}}
 setup:
     api_endpoint:
         other: Point de terminaison API

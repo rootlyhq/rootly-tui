@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Debug Logs
+observability:
+    all_logs:
+        other: all logs
+    bar:
+        filter:
+            other: only this service, level, trace
+        pause:
+            other: pause
+        range:
+            other: range
+        search:
+            other: search
+        section:
+            other: view
+    editor:
+        add_filter:
+            other: Add filter
+        edit_filter:
+            other: Edit last filter
+        keys:
+            other: Enter apply · Esc cancel
+        save:
+            other: Name of the saved query
+        search:
+            other: Search
+    empty:
+        error:
+            other: Nothing loaded.
+        logs:
+            other: No matching logs yet. New ones appear here.
+        range:
+            other: Nothing in this time range.
+        value:
+            other: (empty)
+    field:
+        attributes:
+            other: Attributes
+        change:
+            other: change
+        count:
+            other: count
+        details:
+            other: Details
+        errors:
+            other: errors
+        example:
+            other: Example
+        first_seen:
+            other: first seen
+        flagged:
+            other: flagged
+        index:
+            other: index
+        level:
+            other: level
+        message:
+            other: Message
+        pattern:
+            other: pattern
+        previous:
+            other: previous
+        resource:
+            other: Resource
+        service:
+            other: service
+        share:
+            other: share
+        span:
+            other: span
+        time:
+            other: time
+        trace:
+            other: trace
+        warnings:
+            other: warnings
+    help:
+        clear:
+            other: Clear the query
+        copy:
+            other: Copy the message, the trace ID or the web link
+        details:
+            other: Show or hide the details; J and K scroll them
+        edit_filters:
+            other: Add a filter, edit the last one, remove the last one
+        ends:
+            other: First row, where new logs are followed, or last row
+        exclude:
+            other: Exclude this service, level or trace
+        group:
+            other: Count by service, level or index
+        keep:
+            other: Keep only this service, level or trace
+        open:
+            other: Open the selection in Rootly
+        other_tabs:
+            other: Setup (s) and debug logs (l) open from the other tabs.
+        pattern_logs:
+            other: Show the logs of the selected pattern
+        pause:
+            other: Pause or resume; new logs wait while paused
+        range:
+            other: Shorter or longer time range
+        refresh:
+            other: Refresh now
+        rows:
+            other: Next or previous row; past the last log, load older ones
+        save:
+            other: Save the query under a name
+        search:
+            other: Edit the query; @name inserts a saved query
+        section:
+            other: 'Next or previous view: logs, patterns, counts'
+        wrap:
+            other: Wrap long messages
+    list:
+        counts:
+            other: Logs by {{.Field}} · {{.Count}} in total
+        logs:
+            other: Newest first · {{.Errors}} errors · {{.Warnings}} warnings
+        patterns:
+            other: Most frequent patterns
+    notice:
+        browser_error:
+            other: 'Could not open the browser: {{.Error}}'
+        buffer_full:
+            other: This view holds at most {{.Count}} logs. Add a filter to look further back.
+        ignored_filters:
+            other: 'Patterns ignore these filters: {{.Filters}}'
+        loading_older:
+            other: Loading older logs...
+        missed:
+            other: Logs arrive faster than they can be loaded. Add a filter to see all of them.
+        no_query:
+            other: This row cannot be turned into a log query.
+        no_value:
+            other: 'This row has no value to filter by: {{.Field}}'
+        nothing_to_copy:
+            other: This row has nothing to copy.
+        nothing_to_save:
+            other: Search for something first, then save the query.
+        older_empty:
+            other: No logs between {{.From}} and {{.To}}. Scroll again to look further back.
+        older_error:
+            other: 'Could not load older logs: {{.Error}}'
+        saved_query:
+            other: Saved. Type @{{.Name}} in a search to use it.
+    rows:
+        other: '{{.Count}} rows'
+    section:
+        counts:
+            other: Counts
+        logs:
+            other: Logs
+        patterns:
+            other: Patterns
+    state:
+        every:
+            other: every {{.Interval}}
+        live:
+            other: live
+        new:
+            other: +{{.Count}} new
+        paused:
+            other: paused
+        retrying:
+            other: retrying
+        stopped:
+            other: stopped
+    title:
+        other: LOGS
+    too_small:
+        other: Make the terminal larger to see the logs.
+    updated:
+        other: updated {{.Time}}
 setup:
     api_endpoint:
         other: API Endpoint

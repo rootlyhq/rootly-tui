@@ -34,3 +34,10 @@ type AlertDetailLoadedMsg struct {
 type ErrorMsg struct {
 	Err error
 }
+
+// LogsAccessMsg reports whether the user of a client can read Observability logs
+type LogsAccessMsg struct {
+	Client    *api.Client
+	Available bool
+	Err       error
+}

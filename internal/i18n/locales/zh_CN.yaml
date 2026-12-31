@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: 调试日志
+observability:
+    all_logs:
+        other: 所有日志
+    bar:
+        filter:
+            other: 仅此服务、级别、追踪
+        pause:
+            other: 暂停
+        range:
+            other: 时间范围
+        search:
+            other: 搜索
+        section:
+            other: 视图
+    editor:
+        add_filter:
+            other: 添加筛选条件
+        edit_filter:
+            other: 编辑最后一个筛选条件
+        keys:
+            other: Enter 应用 · Esc 取消
+        save:
+            other: 已保存查询的名称
+        search:
+            other: 搜索
+    empty:
+        error:
+            other: 未加载任何内容。
+        logs:
+            other: 暂无匹配的日志。新日志会显示在这里。
+        range:
+            other: 此时间范围内没有内容。
+        value:
+            other: （空）
+    field:
+        attributes:
+            other: 属性
+        change:
+            other: 变化
+        count:
+            other: 数量
+        details:
+            other: 详情
+        errors:
+            other: 错误
+        example:
+            other: 示例
+        first_seen:
+            other: 首次出现
+        flagged:
+            other: 标记
+        index:
+            other: 索引
+        level:
+            other: 级别
+        message:
+            other: 消息
+        pattern:
+            other: 模式
+        previous:
+            other: 之前
+        resource:
+            other: 资源
+        service:
+            other: 服务
+        share:
+            other: 占比
+        span:
+            other: Span
+        time:
+            other: 时间
+        trace:
+            other: 追踪
+        warnings:
+            other: 警告
+    help:
+        clear:
+            other: 清除查询
+        copy:
+            other: 复制消息、追踪 ID 或网页链接
+        details:
+            other: 显示或隐藏详情；J 和 K 滚动详情
+        edit_filters:
+            other: 添加筛选条件、编辑最后一个、移除最后一个
+        ends:
+            other: 第一行（跟随新日志）或最后一行
+        exclude:
+            other: 排除此服务、级别或追踪
+        group:
+            other: 按服务、级别或索引计数
+        keep:
+            other: 仅保留此服务、级别或追踪
+        open:
+            other: 在 Rootly 中打开所选内容
+        other_tabs:
+            other: 设置 (s) 和调试日志 (l) 可从其他标签页打开。
+        pattern_logs:
+            other: 显示所选模式的日志
+        pause:
+            other: 暂停或继续；暂停时新日志会等待
+        range:
+            other: 缩短或延长时间范围
+        refresh:
+            other: 立即刷新
+        rows:
+            other: 下一行或上一行；越过最后一行会加载更早的日志
+        save:
+            other: 为查询命名并保存
+        search:
+            other: 编辑查询；@名称 可插入已保存的查询
+        section:
+            other: 下一个或上一个视图：日志、模式、计数
+        wrap:
+            other: 长消息自动换行
+    list:
+        counts:
+            other: 按{{.Field}}统计日志 · 共 {{.Count}} 条
+        logs:
+            other: 最新在前 · {{.Errors}} 个错误 · {{.Warnings}} 个警告
+        patterns:
+            other: 最常见的模式
+    notice:
+        browser_error:
+            other: 无法打开浏览器：{{.Error}}
+        buffer_full:
+            other: 此视图最多保留 {{.Count}} 条日志。添加筛选条件可查找更早的日志。
+        ignored_filters:
+            other: 模式会忽略这些筛选条件：{{.Filters}}
+        loading_older:
+            other: 正在加载更早的日志...
+        missed:
+            other: 日志到达速度超过加载速度。添加筛选条件可查看全部日志。
+        no_query:
+            other: 此行无法转换为日志查询。
+        no_value:
+            other: 此行没有可筛选的值：{{.Field}}
+        nothing_to_copy:
+            other: 此行没有可复制的内容。
+        nothing_to_save:
+            other: 请先搜索，然后保存查询。
+        older_empty:
+            other: '{{.From}} 至 {{.To}} 之间没有日志。再次滚动可查找更早的日志。'
+        older_error:
+            other: 无法加载更早的日志：{{.Error}}
+        saved_query:
+            other: 已保存。在搜索中输入 @{{.Name}} 即可使用。
+    rows:
+        other: '{{.Count}} 行'
+    section:
+        counts:
+            other: 计数
+        logs:
+            other: 日志
+        patterns:
+            other: 模式
+    state:
+        every:
+            other: 每 {{.Interval}}
+        live:
+            other: 实时
+        new:
+            other: +{{.Count}} 条新日志
+        paused:
+            other: 已暂停
+        retrying:
+            other: 正在重试
+        stopped:
+            other: 已停止
+    title:
+        other: 日志
+    too_small:
+        other: 请放大终端以查看日志。
+    updated:
+        other: 更新于 {{.Time}}
 setup:
     api_endpoint:
         other: API 端点

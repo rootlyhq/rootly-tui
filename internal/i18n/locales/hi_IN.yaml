@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: डीबग लॉग
+observability:
+    all_logs:
+        other: सभी लॉग
+    bar:
+        filter:
+            other: केवल यह सेवा, स्तर, ट्रेस
+        pause:
+            other: रोकें
+        range:
+            other: समय सीमा
+        search:
+            other: खोजें
+        section:
+            other: दृश्य
+    editor:
+        add_filter:
+            other: फ़िल्टर जोड़ें
+        edit_filter:
+            other: आखिरी फ़िल्टर बदलें
+        keys:
+            other: Enter लागू करें · Esc रद्द करें
+        save:
+            other: सहेजी गई क्वेरी का नाम
+        search:
+            other: खोजें
+    empty:
+        error:
+            other: कुछ लोड नहीं हुआ।
+        logs:
+            other: अभी कोई मेल खाता लॉग नहीं। नए यहाँ दिखेंगे।
+        range:
+            other: इस समय सीमा में कुछ नहीं है।
+        value:
+            other: (खाली)
+    field:
+        attributes:
+            other: एट्रिब्यूट
+        change:
+            other: बदलाव
+        count:
+            other: संख्या
+        details:
+            other: विवरण
+        errors:
+            other: त्रुटियाँ
+        example:
+            other: उदाहरण
+        first_seen:
+            other: पहली बार दिखा
+        flagged:
+            other: चिह्नित
+        index:
+            other: इंडेक्स
+        level:
+            other: स्तर
+        message:
+            other: संदेश
+        pattern:
+            other: पैटर्न
+        previous:
+            other: पिछला
+        resource:
+            other: संसाधन
+        service:
+            other: सेवा
+        share:
+            other: हिस्सा
+        span:
+            other: स्पैन
+        time:
+            other: समय
+        trace:
+            other: ट्रेस
+        warnings:
+            other: चेतावनियाँ
+    help:
+        clear:
+            other: क्वेरी साफ़ करें
+        copy:
+            other: संदेश, ट्रेस ID या वेब लिंक कॉपी करें
+        details:
+            other: विवरण दिखाएँ या छिपाएँ; J और K से स्क्रॉल करें
+        edit_filters:
+            other: फ़िल्टर जोड़ें, आखिरी बदलें, आखिरी हटाएँ
+        ends:
+            other: पहली पंक्ति, जहाँ नए लॉग दिखते हैं, या आखिरी
+        exclude:
+            other: यह सेवा, स्तर या ट्रेस हटाएँ
+        group:
+            other: सेवा, स्तर या इंडेक्स के अनुसार गिनें
+        keep:
+            other: केवल यह सेवा, स्तर या ट्रेस रखें
+        open:
+            other: चयन को Rootly में खोलें
+        other_tabs:
+            other: सेटअप (s) और डीबग लॉग (l) दूसरे टैब से खुलते हैं।
+        pattern_logs:
+            other: चुने गए पैटर्न के लॉग दिखाएँ
+        pause:
+            other: रोकें या फिर शुरू करें; रुकने पर नए लॉग प्रतीक्षा करते हैं
+        range:
+            other: छोटी या लंबी समय सीमा
+        refresh:
+            other: अभी रीफ़्रेश करें
+        rows:
+            other: अगली या पिछली पंक्ति; आखिरी के बाद पुराने लॉग लोड होते हैं
+        save:
+            other: क्वेरी को नाम देकर सहेजें
+        search:
+            other: क्वेरी बदलें; @नाम सहेजी गई क्वेरी डालता है
+        section:
+            other: 'अगला या पिछला दृश्य: लॉग, पैटर्न, गिनती'
+        wrap:
+            other: लंबे संदेश लपेटें
+    list:
+        counts:
+            other: '{{.Field}} के अनुसार लॉग · कुल {{.Count}}'
+        logs:
+            other: नए पहले · {{.Errors}} त्रुटियाँ · {{.Warnings}} चेतावनियाँ
+        patterns:
+            other: सबसे आम पैटर्न
+    notice:
+        browser_error:
+            other: 'ब्राउज़र नहीं खुल सका: {{.Error}}'
+        buffer_full:
+            other: यह दृश्य अधिकतम {{.Count}} लॉग रखता है। और पीछे देखने के लिए फ़िल्टर जोड़ें।
+        ignored_filters:
+            other: 'पैटर्न इन फ़िल्टर को अनदेखा करते हैं: {{.Filters}}'
+        loading_older:
+            other: पुराने लॉग लोड हो रहे हैं...
+        missed:
+            other: लॉग लोड होने से तेज़ आ रहे हैं। सभी देखने के लिए फ़िल्टर जोड़ें।
+        no_query:
+            other: इस पंक्ति से लॉग क्वेरी नहीं बन सकती।
+        no_value:
+            other: 'इस पंक्ति में फ़िल्टर के लिए मान नहीं है: {{.Field}}'
+        nothing_to_copy:
+            other: इस पंक्ति में कॉपी करने को कुछ नहीं है।
+        nothing_to_save:
+            other: पहले कुछ खोजें, फिर क्वेरी सहेजें।
+        older_empty:
+            other: '{{.From}} और {{.To}} के बीच कोई लॉग नहीं। और पीछे देखने के लिए फिर से स्क्रॉल करें।'
+        older_error:
+            other: 'पुराने लॉग लोड नहीं हो सके: {{.Error}}'
+        saved_query:
+            other: सहेजा गया। उपयोग के लिए खोज में @{{.Name}} लिखें।
+    rows:
+        other: '{{.Count}} पंक्तियाँ'
+    section:
+        counts:
+            other: गिनती
+        logs:
+            other: लॉग
+        patterns:
+            other: पैटर्न
+    state:
+        every:
+            other: हर {{.Interval}}
+        live:
+            other: लाइव
+        new:
+            other: +{{.Count}} नए
+        paused:
+            other: रोका गया
+        retrying:
+            other: फिर से कोशिश
+        stopped:
+            other: रुका हुआ
+    title:
+        other: लॉग
+    too_small:
+        other: लॉग देखने के लिए टर्मिनल बड़ा करें।
+    updated:
+        other: अपडेट {{.Time}}
 setup:
     api_endpoint:
         other: API एंडपॉइंट

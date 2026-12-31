@@ -153,7 +153,7 @@ Log viewer controls:
 | `G` | Go to last item |
 | `[` | Previous page |
 | `]` | Next page |
-| `Tab` | Switch between Incidents and Alerts |
+| `Tab` | Switch between Incidents, Alerts and Logs |
 | `Enter` | Load detailed view / focus detail pane for scrolling |
 | `o` | Open item URL in browser |
 | `c` | Copy detail panel to clipboard |
@@ -164,6 +164,33 @@ Log viewer controls:
 | `A` | Show about dialog |
 | `?` | Toggle help overlay |
 | `q` / `Esc` | Quit (or return from overlay/setup) |
+
+### Observability Logs
+
+Teams with Rootly Observability get a third tab, **Logs**, that follows logs live. The tab is hidden when you have no access to logs. While it is open, these keys apply instead of the ones above:
+
+| Key | Action |
+|-----|--------|
+| `Space` | Pause or resume; new logs wait while paused |
+| `v` / `V` | Next or previous view: logs, patterns, counts |
+| `[` / `]` | Shorter or longer time range (5m to 24h) |
+| `/` | Edit the query |
+| `f` / `e` / `x` | Add a filter, edit the last one, remove the last one |
+| `c` | Clear the query |
+| `a` | Save the query under a name; type `@name` in a query to use it |
+| `s` / `l` / `t` | Keep only the selected service, level or trace |
+| `S` / `L` / `T` | Exclude the selected service, level or trace |
+| `j` / `k` | Next or previous row; past the last log, load older ones |
+| `g` / `G` | First row, where new logs are followed, or last row |
+| `Enter` | Show or hide the details (`J` and `K` scroll them); on counts, show the logs |
+| `y` / `Y` / `u` | Copy the message, the trace ID or the web link |
+| `d` | Show the logs of the selected pattern |
+| `b` | Count by service, level or index |
+| `w` | Wrap long messages |
+| `o` | Open the selection in Rootly |
+| `r` | Refresh now |
+
+Queries use the same syntax as the web app, for example `service:gateway severity:(error OR fatal) "connection refused"`. Saved queries are stored in `~/.rootly-tui/log-queries.yaml`; edit that file to rename or delete them.
 
 ## Screenshots
 
