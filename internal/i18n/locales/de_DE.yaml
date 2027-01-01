@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Debug-Logs
+observability:
+    all_logs:
+        other: alle Logs
+    bar:
+        filter:
+            other: nur Service, Level, Trace
+        pause:
+            other: Pause
+        range:
+            other: Zeitraum
+        search:
+            other: Suche
+        section:
+            other: Ansicht
+    editor:
+        add_filter:
+            other: Filter hinzufügen
+        edit_filter:
+            other: Letzten Filter bearbeiten
+        keys:
+            other: Enter anwenden · Esc abbrechen
+        save:
+            other: Name der gespeicherten Suche
+        search:
+            other: Suchen
+    empty:
+        error:
+            other: Nichts geladen.
+        logs:
+            other: Noch keine passenden Logs. Neue erscheinen hier.
+        range:
+            other: Nichts in diesem Zeitraum.
+        value:
+            other: (leer)
+    field:
+        attributes:
+            other: Attribute
+        change:
+            other: Änderung
+        count:
+            other: Anzahl
+        details:
+            other: Details
+        errors:
+            other: Fehler
+        example:
+            other: Beispiel
+        first_seen:
+            other: zuerst gesehen
+        flagged:
+            other: markiert
+        index:
+            other: Index
+        level:
+            other: Level
+        message:
+            other: Nachricht
+        pattern:
+            other: Muster
+        previous:
+            other: vorher
+        resource:
+            other: Ressource
+        service:
+            other: Service
+        share:
+            other: Anteil
+        span:
+            other: Span
+        time:
+            other: Zeit
+        trace:
+            other: Trace
+        warnings:
+            other: Warnungen
+    help:
+        clear:
+            other: Suche leeren
+        copy:
+            other: Nachricht, Trace-ID oder Weblink kopieren
+        details:
+            other: Details zeigen oder ausblenden; J und K scrollen sie
+        edit_filters:
+            other: Filter hinzufügen, letzten bearbeiten, letzten entfernen
+        ends:
+            other: Erste Zeile, die neuen Logs folgt, oder letzte Zeile
+        exclude:
+            other: Diesen Service, dieses Level oder diesen Trace ausschließen
+        group:
+            other: Nach Service, Level oder Index zählen
+        keep:
+            other: Nur diesen Service, dieses Level oder diesen Trace zeigen
+        open:
+            other: Auswahl in Rootly öffnen
+        other_tabs:
+            other: Einrichtung (s) und Debug-Logs (l) öffnen Sie in den anderen Tabs.
+        pattern_logs:
+            other: Logs des gewählten Musters zeigen
+        pause:
+            other: Anhalten oder fortsetzen; neue Logs warten solange
+        range:
+            other: Kürzerer oder längerer Zeitraum
+        refresh:
+            other: Jetzt aktualisieren
+        rows:
+            other: Nächste oder vorige Zeile; nach der letzten ältere Logs laden
+        save:
+            other: Suche unter einem Namen speichern
+        search:
+            other: Suche bearbeiten; @Name fügt eine gespeicherte Suche ein
+        section:
+            other: 'Nächste oder vorige Ansicht: Logs, Muster, Anzahlen'
+        wrap:
+            other: Lange Nachrichten umbrechen
+    list:
+        counts:
+            other: Logs nach {{.Field}} · {{.Count}} insgesamt
+        logs:
+            other: Neueste zuerst · {{.Errors}} Fehler · {{.Warnings}} Warnungen
+        patterns:
+            other: Häufigste Muster
+    notice:
+        browser_error:
+            other: 'Der Browser konnte nicht geöffnet werden: {{.Error}}'
+        buffer_full:
+            other: Diese Ansicht enthält höchstens {{.Count}} Logs. Fügen Sie einen Filter hinzu, um weiter zurückzugehen.
+        ignored_filters:
+            other: 'Muster ignorieren diese Filter: {{.Filters}}'
+        loading_older:
+            other: Ältere Logs werden geladen...
+        missed:
+            other: Logs treffen schneller ein, als sie geladen werden können. Fügen Sie einen Filter hinzu, um alle zu sehen.
+        no_query:
+            other: Diese Zeile kann nicht in eine Suche umgewandelt werden.
+        no_value:
+            other: 'Diese Zeile hat keinen Wert zum Filtern: {{.Field}}'
+        nothing_to_copy:
+            other: In dieser Zeile gibt es nichts zu kopieren.
+        nothing_to_save:
+            other: Suchen Sie zuerst etwas und speichern Sie dann die Suche.
+        older_empty:
+            other: Keine Logs zwischen {{.From}} und {{.To}}. Scrollen Sie erneut, um weiter zurückzugehen.
+        older_error:
+            other: 'Ältere Logs konnten nicht geladen werden: {{.Error}}'
+        saved_query:
+            other: Gespeichert. Geben Sie @{{.Name}} in einer Suche ein, um sie zu verwenden.
+    rows:
+        other: '{{.Count}} Zeilen'
+    section:
+        counts:
+            other: Anzahlen
+        logs:
+            other: Logs
+        patterns:
+            other: Muster
+    state:
+        every:
+            other: alle {{.Interval}}
+        live:
+            other: live
+        new:
+            other: +{{.Count}} neu
+        paused:
+            other: pausiert
+        retrying:
+            other: neuer Versuch
+        stopped:
+            other: gestoppt
+    title:
+        other: LOGS
+    too_small:
+        other: Vergrößern Sie das Terminal, um die Logs zu sehen.
+    updated:
+        other: aktualisiert {{.Time}}
 setup:
     api_endpoint:
         other: API-Endpunkt

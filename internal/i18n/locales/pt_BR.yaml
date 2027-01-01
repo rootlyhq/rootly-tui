@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Logs de depuracao
+observability:
+    all_logs:
+        other: todos os logs
+    bar:
+        filter:
+            other: só este serviço, nível, trace
+        pause:
+            other: pausar
+        range:
+            other: intervalo
+        search:
+            other: pesquisar
+        section:
+            other: visão
+    editor:
+        add_filter:
+            other: Adicionar filtro
+        edit_filter:
+            other: Editar o último filtro
+        keys:
+            other: Enter aplicar · Esc cancelar
+        save:
+            other: Nome da consulta salva
+        search:
+            other: Pesquisar
+    empty:
+        error:
+            other: Nada foi carregado.
+        logs:
+            other: Ainda não há logs correspondentes. Os novos aparecem aqui.
+        range:
+            other: Nada neste intervalo de tempo.
+        value:
+            other: (vazio)
+    field:
+        attributes:
+            other: Atributos
+        change:
+            other: variação
+        count:
+            other: contagem
+        details:
+            other: Detalhes
+        errors:
+            other: erros
+        example:
+            other: Exemplo
+        first_seen:
+            other: visto pela primeira vez
+        flagged:
+            other: sinalizado
+        index:
+            other: índice
+        level:
+            other: nível
+        message:
+            other: Mensagem
+        pattern:
+            other: padrão
+        previous:
+            other: anterior
+        resource:
+            other: Recurso
+        service:
+            other: serviço
+        share:
+            other: '%'
+        span:
+            other: span
+        time:
+            other: hora
+        trace:
+            other: trace
+        warnings:
+            other: avisos
+    help:
+        clear:
+            other: Limpar a consulta
+        copy:
+            other: Copiar a mensagem, o ID do trace ou o link
+        details:
+            other: Mostrar ou ocultar os detalhes; J e K rolam
+        edit_filters:
+            other: Adicionar um filtro, editar o último, remover o último
+        ends:
+            other: Primeira linha, que acompanha os novos logs, ou última
+        exclude:
+            other: Excluir este serviço, nível ou trace
+        group:
+            other: Contar por serviço, nível ou índice
+        keep:
+            other: Manter só este serviço, nível ou trace
+        open:
+            other: Abrir a seleção no Rootly
+        other_tabs:
+            other: A configuração (s) e os logs de depuração (l) abrem nas outras abas.
+        pattern_logs:
+            other: Mostrar os logs do padrão selecionado
+        pause:
+            other: Pausar ou retomar; os novos logs aguardam durante a pausa
+        range:
+            other: Intervalo de tempo menor ou maior
+        refresh:
+            other: Atualizar agora
+        rows:
+            other: Próxima linha ou anterior; após a última, carrega logs mais antigos
+        save:
+            other: Salvar a consulta com um nome
+        search:
+            other: Editar a consulta; @nome insere uma consulta salva
+        section:
+            other: 'Próxima visão ou anterior: logs, padrões, contagens'
+        wrap:
+            other: Quebrar mensagens longas
+    list:
+        counts:
+            other: Logs por {{.Field}} · {{.Count}} no total
+        logs:
+            other: Mais recentes primeiro · {{.Errors}} erros · {{.Warnings}} avisos
+        patterns:
+            other: Padrões mais frequentes
+    notice:
+        browser_error:
+            other: 'Não foi possível abrir o navegador: {{.Error}}'
+        buffer_full:
+            other: Esta visualização mostra no máximo {{.Count}} logs. Adicione um filtro para voltar mais.
+        ignored_filters:
+            other: 'Os padrões ignoram estes filtros: {{.Filters}}'
+        loading_older:
+            other: Carregando logs mais antigos...
+        missed:
+            other: Os logs chegam mais rápido do que podem ser carregados. Adicione um filtro para ver todos.
+        no_query:
+            other: Esta linha não pode ser convertida em uma consulta.
+        no_value:
+            other: 'Esta linha não tem valor para filtrar: {{.Field}}'
+        nothing_to_copy:
+            other: Esta linha não tem nada para copiar.
+        nothing_to_save:
+            other: Pesquise algo primeiro e depois salve a consulta.
+        older_empty:
+            other: Nenhum log entre {{.From}} e {{.To}}. Role novamente para voltar mais.
+        older_error:
+            other: 'Não foi possível carregar logs mais antigos: {{.Error}}'
+        saved_query:
+            other: Salvo. Digite @{{.Name}} em uma pesquisa para usar.
+    rows:
+        other: '{{.Count}} linhas'
+    section:
+        counts:
+            other: Contagens
+        logs:
+            other: Logs
+        patterns:
+            other: Padrões
+    state:
+        every:
+            other: a cada {{.Interval}}
+        live:
+            other: ao vivo
+        new:
+            other: +{{.Count}} novos
+        paused:
+            other: pausado
+        retrying:
+            other: tentando de novo
+        stopped:
+            other: parado
+    title:
+        other: LOGS
+    too_small:
+        other: Aumente o terminal para ver os logs.
+    updated:
+        other: atualizado {{.Time}}
 setup:
     api_endpoint:
         other: Endpoint da API

@@ -79,6 +79,30 @@ func (m HelpModel) View() string {
 	return styles.Dialog.Render(b.String())
 }
 
+// LogsView renders the shortcuts of the Observability logs tab, at most width cells wide.
+func (m HelpModel) LogsView(width int) string {
+	keys := [][2]string{
+		{"space", "pause"}, {"v / V", "section"}, {"[ / ]", "range"}, {"/", "search"}, {"f / e / x", "edit_filters"},
+		{"c", "clear"}, {"a", "save"}, {"s / l / t", "keep"}, {"S / L / T", "exclude"}, {"j / k", "rows"}, {"g / G", "ends"},
+		{"Enter", "details"}, {"y / Y / u", "copy"}, {"d", "pattern_logs"}, {"b", "group"}, {"w", "wrap"}, {"o", "open"}, {"r", "refresh"},
+	}
+	var b strings.Builder
+	b.WriteString(styles.DialogTitle.Render(i18n.T("help.title")))
+	b.WriteString("\n\n")
+	for _, key := range keys {
+		b.WriteString(renderHelpLine(key[0], i18n.T("observability.help."+key[1])))
+	}
+	b.WriteString(renderHelpLine("Tab", i18n.T("help.nav.switch_tabs")))
+	b.WriteString(renderHelpLine("q / Ctrl+C", i18n.T("help.action.quit")))
+	b.WriteString("\n")
+	b.WriteString(styles.TextDim.Render(i18n.T("observability.help.other_tabs")))
+	b.WriteString("\n")
+	b.WriteString(styles.TextDim.Render(i18n.T("help.press_to_close")))
+	content := b.String()
+	frame := styles.Dialog.GetHorizontalFrameSize()
+	return styles.Dialog.Width(min(lipgloss.Width(content)+frame, width)).Render(content)
+}
+
 func renderHelpLine(key, desc string) string {
 	keyStyle := styles.HelpKey.Width(12)
 	return keyStyle.Render(key) + " " + styles.HelpDesc.Render(desc) + "\n"
@@ -138,4 +162,22 @@ func RenderHelpBar(width int, hasSelection, isLoading, isIncidentsTab bool, curr
 	}
 
 	return styles.HelpBar.Width(width).Render(helpText)
+}
+
+// RenderLogsHelpBar renders the bottom help bar of the Observability logs tab.
+// It leaves out the hints that do not fit; the help overlay lists every key.
+func RenderLogsHelpBar(width int) string {
+	last := "  " + styles.RenderHelpItem("?", i18n.T("helpbar.help")) + "  " + styles.RenderHelpItem("q", i18n.T("helpbar.quit"))
+	bar := styles.RenderHelpItem("space", i18n.T("observability.bar.pause"))
+	for _, item := range [][2]string{
+		{"v", "observability.bar.section"}, {"/", "observability.bar.search"}, {"s l t", "observability.bar.filter"},
+		{"[ ]", "observability.bar.range"}, {"Tab", "helpbar.switch"}, {"y", "helpbar.copy"}, {"o", "helpbar.open"}, {"r", "helpbar.refresh"},
+	} {
+		next := bar + "  " + styles.RenderHelpItem(item[0], i18n.T(item[1]))
+		if lipgloss.Width(next)+lipgloss.Width(last) > width-6 {
+			break
+		}
+		bar = next
+	}
+	return styles.HelpBar.Width(width).Render(bar + last)
 }

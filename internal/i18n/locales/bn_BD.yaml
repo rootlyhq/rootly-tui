@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: ডিবাগ লগ
+observability:
+    all_logs:
+        other: সব লগ
+    bar:
+        filter:
+            other: শুধু এই সার্ভিস, স্তর, ট্রেস
+        pause:
+            other: বিরতি
+        range:
+            other: সময়সীমা
+        search:
+            other: সার্চ
+        section:
+            other: ভিউ
+    editor:
+        add_filter:
+            other: ফিল্টার যোগ করুন
+        edit_filter:
+            other: শেষ ফিল্টার সম্পাদনা
+        keys:
+            other: Enter প্রয়োগ · Esc বাতিল
+        save:
+            other: সংরক্ষিত কোয়েরির নাম
+        search:
+            other: সার্চ
+    empty:
+        error:
+            other: কিছু লোড হয়নি।
+        logs:
+            other: এখনও মিলে যাওয়া কোনো লগ নেই। নতুনগুলো এখানে দেখা যাবে।
+        range:
+            other: এই সময়সীমায় কিছু নেই।
+        value:
+            other: (খালি)
+    field:
+        attributes:
+            other: অ্যাট্রিবিউট
+        change:
+            other: পরিবর্তন
+        count:
+            other: সংখ্যা
+        details:
+            other: বিস্তারিত
+        errors:
+            other: ত্রুটি
+        example:
+            other: উদাহরণ
+        first_seen:
+            other: প্রথম দেখা
+        flagged:
+            other: চিহ্নিত
+        index:
+            other: ইনডেক্স
+        level:
+            other: স্তর
+        message:
+            other: বার্তা
+        pattern:
+            other: প্যাটার্ন
+        previous:
+            other: আগের
+        resource:
+            other: রিসোর্স
+        service:
+            other: সার্ভিস
+        share:
+            other: অংশ
+        span:
+            other: স্প্যান
+        time:
+            other: সময়
+        trace:
+            other: ট্রেস
+        warnings:
+            other: সতর্কতা
+    help:
+        clear:
+            other: কোয়েরি মুছুন
+        copy:
+            other: বার্তা, ট্রেস ID বা ওয়েব লিংক কপি
+        details:
+            other: বিস্তারিত দেখান বা লুকান; J ও K দিয়ে স্ক্রল
+        edit_filters:
+            other: ফিল্টার যোগ, শেষটি সম্পাদনা, শেষটি মুছুন
+        ends:
+            other: প্রথম সারি, যেখানে নতুন লগ অনুসরণ হয়, বা শেষ
+        exclude:
+            other: এই সার্ভিস, স্তর বা ট্রেস বাদ দিন
+        group:
+            other: সার্ভিস, স্তর বা ইনডেক্স অনুযায়ী গণনা
+        keep:
+            other: শুধু এই সার্ভিস, স্তর বা ট্রেস রাখুন
+        open:
+            other: নির্বাচন Rootly-তে খুলুন
+        other_tabs:
+            other: সেটআপ (s) ও ডিবাগ লগ (l) অন্য ট্যাব থেকে খোলে।
+        pattern_logs:
+            other: নির্বাচিত প্যাটার্নের লগ দেখান
+        pause:
+            other: বিরতি বা চালু; বিরতিতে নতুন লগ অপেক্ষা করে
+        range:
+            other: ছোট বা বড় সময়সীমা
+        refresh:
+            other: এখনই রিফ্রেশ
+        rows:
+            other: পরের বা আগের সারি; শেষটির পরে পুরোনো লগ লোড হয়
+        save:
+            other: নাম দিয়ে কোয়েরি সংরক্ষণ
+        search:
+            other: কোয়েরি সম্পাদনা; @নাম সংরক্ষিত কোয়েরি বসায়
+        section:
+            other: 'পরের বা আগের ভিউ: লগ, প্যাটার্ন, গণনা'
+        wrap:
+            other: দীর্ঘ বার্তা ভাঁজ করুন
+    list:
+        counts:
+            other: '{{.Field}} অনুযায়ী লগ · মোট {{.Count}}'
+        logs:
+            other: নতুন আগে · {{.Errors}} ত্রুটি · {{.Warnings}} সতর্কতা
+        patterns:
+            other: সবচেয়ে ঘন ঘন প্যাটার্ন
+    notice:
+        browser_error:
+            other: 'ব্রাউজার খোলা যায়নি: {{.Error}}'
+        buffer_full:
+            other: এই ভিউতে সর্বোচ্চ {{.Count}}টি লগ থাকে। আরও আগের লগ দেখতে ফিল্টার যোগ করুন।
+        ignored_filters:
+            other: 'প্যাটার্ন এই ফিল্টারগুলো উপেক্ষা করে: {{.Filters}}'
+        loading_older:
+            other: পুরোনো লগ লোড হচ্ছে...
+        missed:
+            other: লগ লোড হওয়ার চেয়ে দ্রুত আসছে। সব দেখতে ফিল্টার যোগ করুন।
+        no_query:
+            other: এই সারি থেকে লগ কোয়েরি তৈরি করা যায় না।
+        no_value:
+            other: 'এই সারিতে ফিল্টার করার মতো মান নেই: {{.Field}}'
+        nothing_to_copy:
+            other: এই সারিতে কপি করার কিছু নেই।
+        nothing_to_save:
+            other: আগে কিছু খুঁজুন, তারপর কোয়েরি সংরক্ষণ করুন।
+        older_empty:
+            other: '{{.From}} ও {{.To}} এর মধ্যে কোনো লগ নেই। আরও আগের লগ দেখতে আবার স্ক্রল করুন।'
+        older_error:
+            other: 'পুরোনো লগ লোড করা যায়নি: {{.Error}}'
+        saved_query:
+            other: সংরক্ষিত। ব্যবহার করতে সার্চে @{{.Name}} লিখুন।
+    rows:
+        other: '{{.Count}} সারি'
+    section:
+        counts:
+            other: গণনা
+        logs:
+            other: লগ
+        patterns:
+            other: প্যাটার্ন
+    state:
+        every:
+            other: প্রতি {{.Interval}}
+        live:
+            other: লাইভ
+        new:
+            other: +{{.Count}} নতুন
+        paused:
+            other: বিরত
+        retrying:
+            other: আবার চেষ্টা চলছে
+        stopped:
+            other: বন্ধ
+    title:
+        other: লগ
+    too_small:
+        other: লগ দেখতে টার্মিনাল বড় করুন।
+    updated:
+        other: আপডেট {{.Time}}
 setup:
     api_endpoint:
         other: API এন্ডপয়েন্ট

@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Логи отладки
+observability:
+    all_logs:
+        other: все логи
+    bar:
+        filter:
+            other: только этот сервис, уровень, трассировка
+        pause:
+            other: пауза
+        range:
+            other: период
+        search:
+            other: поиск
+        section:
+            other: вид
+    editor:
+        add_filter:
+            other: Добавить фильтр
+        edit_filter:
+            other: Изменить последний фильтр
+        keys:
+            other: Enter применить · Esc отмена
+        save:
+            other: Имя сохранённого запроса
+        search:
+            other: Поиск
+    empty:
+        error:
+            other: Ничего не загружено.
+        logs:
+            other: Подходящих логов пока нет. Новые появятся здесь.
+        range:
+            other: За этот период ничего нет.
+        value:
+            other: (пусто)
+    field:
+        attributes:
+            other: Атрибуты
+        change:
+            other: измен.
+        count:
+            other: кол-во
+        details:
+            other: Подробности
+        errors:
+            other: ошибки
+        example:
+            other: Пример
+        first_seen:
+            other: впервые
+        flagged:
+            other: отмечено
+        index:
+            other: индекс
+        level:
+            other: уровень
+        message:
+            other: Сообщение
+        pattern:
+            other: шаблон
+        previous:
+            other: ранее
+        resource:
+            other: Ресурс
+        service:
+            other: сервис
+        share:
+            other: доля
+        span:
+            other: спан
+        time:
+            other: время
+        trace:
+            other: трассировка
+        warnings:
+            other: предупреждения
+    help:
+        clear:
+            other: Очистить запрос
+        copy:
+            other: Скопировать сообщение, ID трассировки или ссылку
+        details:
+            other: Показать или скрыть подробности; J и K прокручивают
+        edit_filters:
+            other: Добавить фильтр, изменить последний, удалить последний
+        ends:
+            other: Первая строка, где видны новые логи, или последняя
+        exclude:
+            other: Исключить этот сервис, уровень или трассировку
+        group:
+            other: Считать по сервису, уровню или индексу
+        keep:
+            other: Оставить только этот сервис, уровень или трассировку
+        open:
+            other: Открыть выбранное в Rootly
+        other_tabs:
+            other: Настройки (s) и журнал отладки (l) открываются на других вкладках.
+        pattern_logs:
+            other: Показать логи выбранного шаблона
+        pause:
+            other: Пауза или продолжение; новые логи ждут во время паузы
+        range:
+            other: Более короткий или длинный период
+        refresh:
+            other: Обновить сейчас
+        rows:
+            other: Следующая или предыдущая строка; после последней загружаются старые
+        save:
+            other: Сохранить запрос под именем
+        search:
+            other: Изменить запрос; @имя вставляет сохранённый
+        section:
+            other: 'Следующий или предыдущий вид: логи, шаблоны, количество'
+        wrap:
+            other: Переносить длинные сообщения
+    list:
+        counts:
+            other: Логи по полю «{{.Field}}» · всего {{.Count}}
+        logs:
+            other: 'Сначала новые · ошибок: {{.Errors}} · предупреждений: {{.Warnings}}'
+        patterns:
+            other: Самые частые шаблоны
+    notice:
+        browser_error:
+            other: 'Не удалось открыть браузер: {{.Error}}'
+        buffer_full:
+            other: Здесь помещается не более {{.Count}} логов. Добавьте фильтр, чтобы искать раньше.
+        ignored_filters:
+            other: 'Шаблоны не учитывают эти фильтры: {{.Filters}}'
+        loading_older:
+            other: Загрузка более старых логов...
+        missed:
+            other: Логи поступают быстрее, чем загружаются. Добавьте фильтр, чтобы видеть все.
+        no_query:
+            other: Из этой строки нельзя составить запрос.
+        no_value:
+            other: 'В этой строке нет значения для фильтра: {{.Field}}'
+        nothing_to_copy:
+            other: В этой строке нечего копировать.
+        nothing_to_save:
+            other: Сначала выполните поиск, затем сохраните запрос.
+        older_empty:
+            other: Нет логов между {{.From}} и {{.To}}. Прокрутите ещё раз, чтобы искать раньше.
+        older_error:
+            other: 'Не удалось загрузить более старые логи: {{.Error}}'
+        saved_query:
+            other: Сохранено. Введите @{{.Name}} в поиске, чтобы использовать.
+    rows:
+        other: 'строк: {{.Count}}'
+    section:
+        counts:
+            other: Количество
+        logs:
+            other: Логи
+        patterns:
+            other: Шаблоны
+    state:
+        every:
+            other: каждые {{.Interval}}
+        live:
+            other: в реальном времени
+        new:
+            other: +{{.Count}} новых
+        paused:
+            other: пауза
+        retrying:
+            other: повтор
+        stopped:
+            other: остановлено
+    title:
+        other: ЛОГИ
+    too_small:
+        other: Увеличьте окно терминала, чтобы увидеть логи.
+    updated:
+        other: обновлено {{.Time}}
 setup:
     api_endpoint:
         other: Конечная точка API

@@ -21,6 +21,7 @@ import (
 	"github.com/rootlyhq/rootly-tui/internal/debug"
 	"github.com/rootlyhq/rootly-tui/internal/i18n"
 	"github.com/rootlyhq/rootly-tui/internal/oauth"
+	"github.com/rootlyhq/rootly-tui/internal/observability"
 	"github.com/rootlyhq/rootly-tui/internal/styles"
 	"github.com/rootlyhq/rootly-tui/internal/views"
 )
@@ -37,6 +38,8 @@ type Tab int
 const (
 	TabIncidents Tab = iota
 	TabAlerts
+	// TabLogs only exists for users who can read Observability logs.
+	TabLogs
 )
 
 // URLOpener is a function type for opening URLs in a browser (injectable for testing)
@@ -57,6 +60,8 @@ type Model struct {
 	// Config and API
 	cfg       *config.Config
 	apiClient *api.Client
+	// loginEnded is true from a logout until the next login.
+	loginEnded bool
 
 	// Views
 	setup     views.SetupModel
@@ -65,7 +70,9 @@ type Model struct {
 	help      views.HelpModel
 	logs      views.LogsModel
 	about     views.AboutModel
-	spinner   spinner.Model
+	// observability is nil until the API confirms that the user can read logs.
+	observability *observability.Model
+	spinner       spinner.Model
 
 	// Loading state
 	loading        bool
@@ -142,6 +149,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	switch msg := msg.(type) {
 	case tea.KeyPressMsg:
+		// While the user types in the logs tab, every key except ctrl+c is text
+		if m.editingLogs() && msg.String() != "ctrl+c" {
+			return m.updateObservability(msg)
+		}
+
 		// Handle quit/escape - if on setup screen with valid config, return to main instead of exiting
 		if key.Matches(msg, m.keys.Quit) || (m.screen == ScreenSetup && msg.String() == "esc") {
 			if m.screen == ScreenSetup && m.cfg != nil && m.cfg.IsValid() {
@@ -191,6 +203,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 
+		// The logs tab has its own keys; the rest work as on the other tabs
+		if m.screen == ScreenMain && m.activeTab == TabLogs && !key.Matches(msg, m.keys.Help, m.keys.About, m.keys.Tab) {
+			return m.updateObservability(msg)
+		}
+
 		// Handle setup screen
 		if m.screen == ScreenSetup {
 			var cmd tea.Cmd
@@ -227,9 +244,16 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			// Clear focus when switching tabs
 			m.incidents.SetDetailFocused(false)
 			m.alerts.SetDetailFocused(false)
-			if m.activeTab == TabIncidents {
+			switch {
+			case m.activeTab == TabIncidents:
 				m.activeTab = TabAlerts
-			} else {
+			case m.activeTab == TabAlerts && m.observability != nil:
+				m.activeTab = TabLogs
+				return m, m.observability.Show()
+			case m.activeTab == TabLogs:
+				m.observability.Hide()
+				m.activeTab = TabIncidents
+			default:
 				m.activeTab = TabIncidents
 			}
 			return m, nil
@@ -371,6 +395,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.incidents.SetDimensions(msg.Width-4, msg.Height-10)
 		m.alerts.SetDimensions(msg.Width-4, msg.Height-10)
 		m.logs.SetDimensions(msg.Width, msg.Height)
+		if m.observability != nil {
+			m.observability.SetSize(msg.Width-4, msg.Height-10)
+		}
 		return m, nil
 
 	case tea.MouseMsg:
@@ -383,6 +410,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		// Forward mouse events to active view for viewport scrolling
 		if m.screen == ScreenMain && !m.help.Visible {
+			if m.activeTab == TabLogs {
+				return m.updateObservability(msg)
+			}
 			if m.activeTab == TabIncidents {
 				var cmd tea.Cmd
 				m.incidents, cmd = m.incidents.Update(msg)
@@ -411,6 +441,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case views.OAuthLogoutResultMsg:
 		m.setup, _ = m.setup.Update(msg)
+		if msg.Success {
+			m.endLogin()
+		}
 		return m, nil
 
 	case views.APIKeyValidatedMsg:
@@ -439,7 +472,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 				client, err := api.NewClient(cfg)
 				if err == nil {
-					m.apiClient = client
+					m.startLogin(client)
 					m.screen = ScreenMain
 					m.initialLoading = true
 					return m, tea.Batch(m.spinner.Tick, m.loadData())
@@ -466,7 +499,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 				client, err := api.NewClient(cfg)
 				if err == nil {
-					m.apiClient = client
+					m.startLogin(client)
 					m.screen = ScreenMain
 					m.initialLoading = true
 					return m, tea.Batch(m.spinner.Tick, m.loadData())
@@ -491,8 +524,15 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					m.incidents.SetLayout(cfg.Layout)
 					m.alerts.SetLayout(cfg.Layout)
 				}
+				if m.observability != nil {
+					m.observability.SetLocation(cfg.GetLocation())
+				}
 			}
 		}
+		return m, nil
+
+	case LogsAccessMsg:
+		m.handleLogsAccess(msg)
 		return m, nil
 
 	// Logs refresh message
@@ -568,6 +608,11 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 
 	default:
+		if m.observability != nil {
+			next, cmd := m.updateObservability(msg)
+			m = next.(Model)
+			cmds = append(cmds, cmd)
+		}
 		// Forward unhandled messages to setup screen (e.g., animation ticks)
 		if m.screen == ScreenSetup {
 			var cmd tea.Cmd
@@ -614,9 +659,12 @@ func (m Model) renderMainView() string {
 		m.incidents.SetSpinner(m.spinner.View())
 		m.alerts.SetSpinner(m.spinner.View())
 
-		if m.activeTab == TabIncidents {
+		switch m.activeTab {
+		case TabIncidents:
 			b.WriteString(m.incidents.View())
-		} else {
+		case TabLogs:
+			b.WriteString(m.observability.View())
+		default:
 			b.WriteString(m.alerts.View())
 		}
 	}
@@ -627,21 +675,7 @@ func (m Model) renderMainView() string {
 
 	// Help bar
 	b.WriteString("\n")
-	hasSelection := false
-	var currentPage, totalPages, totalCount int
-	if m.activeTab == TabIncidents {
-		hasSelection = m.incidents.SelectedIncident() != nil
-		currentPage = m.incidents.CurrentPage()
-		totalPages = m.incidents.TotalPages()
-		totalCount = m.incidents.TotalCount()
-	} else {
-		hasSelection = m.alerts.SelectedAlert() != nil
-		currentPage = m.alerts.CurrentPage()
-		totalPages = m.alerts.TotalPages()
-		totalCount = m.alerts.TotalCount()
-	}
-	isIncidentsTab := m.activeTab == TabIncidents
-	b.WriteString(views.RenderHelpBar(m.width, hasSelection, m.loading, isIncidentsTab, currentPage, totalPages, totalCount))
+	b.WriteString(m.renderHelpBar())
 
 	// Wrap content
 	content := styles.App.Render(b.String())
@@ -649,6 +683,9 @@ func (m Model) renderMainView() string {
 	// Help overlay
 	if m.help.Visible {
 		helpDialog := m.help.View()
+		if m.activeTab == TabLogs {
+			helpDialog = m.help.LogsView(m.width)
+		}
 		content = lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, helpDialog)
 	}
 
@@ -673,19 +710,43 @@ func (m Model) renderMainView() string {
 	return content
 }
 
+func (m Model) renderHelpBar() string {
+	if m.activeTab == TabLogs {
+		return views.RenderLogsHelpBar(m.width)
+	}
+	hasSelection := false
+	var currentPage, totalPages, totalCount int
+	if m.activeTab == TabIncidents {
+		hasSelection = m.incidents.SelectedIncident() != nil
+		currentPage = m.incidents.CurrentPage()
+		totalPages = m.incidents.TotalPages()
+		totalCount = m.incidents.TotalCount()
+	} else {
+		hasSelection = m.alerts.SelectedAlert() != nil
+		currentPage = m.alerts.CurrentPage()
+		totalPages = m.alerts.TotalPages()
+		totalCount = m.alerts.TotalCount()
+	}
+	isIncidentsTab := m.activeTab == TabIncidents
+	return views.RenderHelpBar(m.width, hasSelection, m.loading, isIncidentsTab, currentPage, totalPages, totalCount)
+}
+
 func (m Model) renderHeader() string {
 	title := styles.Title.Render(i18n.T("app.title"))
 
 	// Tab indicators
-	var incidentsTab, alertsTab string
-	if m.activeTab == TabIncidents {
-		incidentsTab = styles.TabActive.Render(i18n.T("incidents.title"))
-		alertsTab = styles.TabInactive.Render(i18n.T("alerts.title"))
-	} else {
-		incidentsTab = styles.TabInactive.Render(i18n.T("incidents.title"))
-		alertsTab = styles.TabActive.Render(i18n.T("alerts.title"))
+	titles := []string{i18n.T("incidents.title"), i18n.T("alerts.title")}
+	if m.observability != nil {
+		titles = append(titles, i18n.T("observability.title"))
 	}
-	tabs := incidentsTab + " " + alertsTab
+	for i, title := range titles {
+		style := styles.TabInactive
+		if Tab(i) == m.activeTab {
+			style = styles.TabActive
+		}
+		titles[i] = style.Render(title)
+	}
+	tabs := strings.Join(titles, " ")
 
 	// Version
 	version := styles.TextDim.Render("v" + m.version)
@@ -722,6 +783,7 @@ func (m Model) loadData() tea.Cmd {
 	return tea.Batch(
 		m.loadIncidents(),
 		m.loadAlerts(),
+		m.checkLogsAccess(),
 	)
 }
 
@@ -812,6 +874,7 @@ func (m Model) loadAlertDetail(id string, updatedAt time.Time, index int) tea.Cm
 
 // Close cleans up resources (cache, connections) when the app exits
 func (m Model) Close() error {
+	m.closeObservability()
 	if m.apiClient != nil {
 		return m.apiClient.Close()
 	}
@@ -847,6 +910,7 @@ func (m *Model) handleOAuthExpired(err error) bool {
 		m.cfg.ClearOAuthTokens()
 		_ = config.Save(m.cfg)
 	}
+	m.endLogin()
 	m.screen = ScreenSetup
 	m.errorMsg = "Session expired — please login again"
 	m.setup = views.NewSetupModelWithConfig(m.cfg)

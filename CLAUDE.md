@@ -39,6 +39,10 @@ internal/
     alerts.go               # Alerts split view
     help.go                 # Help overlay and help bar
     logs.go                 # In-app debug logs viewer
+  observability/            # Logs tab: live Observability logs, patterns, counts
+  logtail/                  # Polls new logs within the API rate limit
+  logquery/                 # Builds log queries; saved queries
+  termtext/                 # Makes log text safe to print
 ```
 
 ## Build Commands
@@ -61,13 +65,14 @@ The app follows the Elm Architecture pattern:
 
 ### Screens
 1. **Setup Screen**: First-run configuration (API key, endpoint, timezone, language)
-2. **Main Screen**: Tabbed view with Incidents and Alerts
+2. **Main Screen**: Tabbed view with Incidents, Alerts and, for users with access, Observability Logs
 3. **Logs Overlay**: Debug log viewer (press `l`)
 4. **Help Overlay**: Keyboard shortcuts (press `?`)
 
 ### Message Flow
 - `IncidentsLoadedMsg` / `AlertsLoadedMsg` - API list responses
 - `IncidentDetailLoadedMsg` / `AlertDetailLoadedMsg` - API detail responses
+- `LogsAccessMsg` - Whether the user can read Observability logs (shows or hides the Logs tab)
 - `APIKeyValidatedMsg` / `ConfigSavedMsg` - Setup flow
 - `tea.KeyMsg` - Keyboard input
 - `tea.WindowSizeMsg` - Terminal resize
@@ -101,7 +106,7 @@ Translation files are in `internal/i18n/locales/`. Use `i18n.T("key")` or `i18n.
 - `j/k` or arrows: Navigate list
 - `g/G`: Go to first/last item
 - `h/l` or `←/→`: Previous/next page
-- `Tab`: Switch tabs (Incidents/Alerts)
+- `Tab`: Switch tabs (Incidents/Alerts/Logs)
 - `Enter`: Load detailed view for selected item
 - `o`: Open item URL in browser
 - `r`: Refresh data (clears cache)
@@ -109,6 +114,7 @@ Translation files are in `internal/i18n/locales/`. Use `i18n.T("key")` or `i18n.
 - `s`: Open setup screen
 - `?`: Toggle help overlay
 - `q/Esc`: Quit (or return from setup/overlay)
+- The Logs tab has its own keys (see README); there `s`, `l`, `S`, `c`, `[` and `]` act on logs
 
 ## Debug Mode
 

@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: Registros de depuracion
+observability:
+    all_logs:
+        other: todos los registros
+    bar:
+        filter:
+            other: solo este servicio, nivel, traza
+        pause:
+            other: pausar
+        range:
+            other: intervalo
+        search:
+            other: buscar
+        section:
+            other: vista
+    editor:
+        add_filter:
+            other: Añadir filtro
+        edit_filter:
+            other: Editar el último filtro
+        keys:
+            other: Enter aplicar · Esc cancelar
+        save:
+            other: Nombre de la consulta guardada
+        search:
+            other: Buscar
+    empty:
+        error:
+            other: No se cargó nada.
+        logs:
+            other: Aún no hay registros que coincidan. Los nuevos aparecerán aquí.
+        range:
+            other: No hay nada en este intervalo de tiempo.
+        value:
+            other: (vacío)
+    field:
+        attributes:
+            other: Atributos
+        change:
+            other: cambio
+        count:
+            other: recuento
+        details:
+            other: Detalles
+        errors:
+            other: errores
+        example:
+            other: Ejemplo
+        first_seen:
+            other: visto por primera vez
+        flagged:
+            other: marcado
+        index:
+            other: índice
+        level:
+            other: nivel
+        message:
+            other: Mensaje
+        pattern:
+            other: patrón
+        previous:
+            other: anterior
+        resource:
+            other: Recurso
+        service:
+            other: servicio
+        share:
+            other: '%'
+        span:
+            other: span
+        time:
+            other: hora
+        trace:
+            other: traza
+        warnings:
+            other: advertencias
+    help:
+        clear:
+            other: Borrar la consulta
+        copy:
+            other: Copiar el mensaje, el ID de traza o el enlace web
+        details:
+            other: Mostrar u ocultar los detalles; J y K los desplazan
+        edit_filters:
+            other: Añadir un filtro, editar el último, quitar el último
+        ends:
+            other: Primera fila, donde se siguen los nuevos registros, o última
+        exclude:
+            other: Excluir este servicio, nivel o traza
+        group:
+            other: Contar por servicio, nivel o índice
+        keep:
+            other: Mostrar solo este servicio, nivel o traza
+        open:
+            other: Abrir la selección en Rootly
+        other_tabs:
+            other: La configuración (s) y los registros de depuración (l) se abren desde las otras pestañas.
+        pattern_logs:
+            other: Mostrar los registros del patrón seleccionado
+        pause:
+            other: Pausar o reanudar; los nuevos registros esperan en pausa
+        range:
+            other: Intervalo de tiempo más corto o más largo
+        refresh:
+            other: Actualizar ahora
+        rows:
+            other: Fila siguiente o anterior; tras la última, carga registros anteriores
+        save:
+            other: Guardar la consulta con un nombre
+        search:
+            other: Editar la consulta; @nombre inserta una guardada
+        section:
+            other: 'Vista siguiente o anterior: registros, patrones, recuentos'
+        wrap:
+            other: Ajustar los mensajes largos
+    list:
+        counts:
+            other: Registros por {{.Field}} · {{.Count}} en total
+        logs:
+            other: Más recientes primero · {{.Errors}} errores · {{.Warnings}} advertencias
+        patterns:
+            other: Patrones más frecuentes
+    notice:
+        browser_error:
+            other: 'No se pudo abrir el navegador: {{.Error}}'
+        buffer_full:
+            other: Esta vista muestra como máximo {{.Count}} registros. Añade un filtro para buscar más atrás.
+        ignored_filters:
+            other: 'Los patrones ignoran estos filtros: {{.Filters}}'
+        loading_older:
+            other: Cargando registros anteriores...
+        missed:
+            other: Los registros llegan más rápido de lo que se pueden cargar. Añade un filtro para verlos todos.
+        no_query:
+            other: Esta fila no se puede convertir en una consulta.
+        no_value:
+            other: 'Esta fila no tiene valor para filtrar: {{.Field}}'
+        nothing_to_copy:
+            other: Esta fila no tiene nada que copiar.
+        nothing_to_save:
+            other: Primero busca algo y luego guarda la consulta.
+        older_empty:
+            other: No hay registros entre {{.From}} y {{.To}}. Desplázate otra vez para buscar más atrás.
+        older_error:
+            other: 'No se pudieron cargar los registros anteriores: {{.Error}}'
+        saved_query:
+            other: Guardado. Escribe @{{.Name}} en una búsqueda para usarlo.
+    rows:
+        other: '{{.Count}} filas'
+    section:
+        counts:
+            other: Recuentos
+        logs:
+            other: Registros
+        patterns:
+            other: Patrones
+    state:
+        every:
+            other: cada {{.Interval}}
+        live:
+            other: en vivo
+        new:
+            other: +{{.Count}} nuevos
+        paused:
+            other: en pausa
+        retrying:
+            other: reintentando
+        stopped:
+            other: detenido
+    title:
+        other: REGISTROS
+    too_small:
+        other: Agranda la terminal para ver los registros.
+    updated:
+        other: actualizado {{.Time}}
 setup:
     api_endpoint:
         other: Punto de acceso API

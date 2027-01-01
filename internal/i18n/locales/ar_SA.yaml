@@ -314,6 +314,180 @@ logs:
         other: '{{.Percent}}%'
     title:
         other: سجلات التصحيح
+observability:
+    all_logs:
+        other: كل السجلات
+    bar:
+        filter:
+            other: هذه الخدمة والمستوى والتتبع فقط
+        pause:
+            other: إيقاف مؤقت
+        range:
+            other: النطاق
+        search:
+            other: بحث
+        section:
+            other: العرض
+    editor:
+        add_filter:
+            other: إضافة عامل تصفية
+        edit_filter:
+            other: تعديل آخر عامل تصفية
+        keys:
+            other: Enter تطبيق · Esc إلغاء
+        save:
+            other: اسم الاستعلام المحفوظ
+        search:
+            other: بحث
+    empty:
+        error:
+            other: لم يتم تحميل شيء.
+        logs:
+            other: لا توجد سجلات مطابقة بعد. ستظهر الجديدة هنا.
+        range:
+            other: لا يوجد شيء في هذا النطاق الزمني.
+        value:
+            other: (فارغ)
+    field:
+        attributes:
+            other: السمات
+        change:
+            other: التغير
+        count:
+            other: العدد
+        details:
+            other: التفاصيل
+        errors:
+            other: الأخطاء
+        example:
+            other: مثال
+        first_seen:
+            other: أول ظهور
+        flagged:
+            other: معلَّم
+        index:
+            other: الفهرس
+        level:
+            other: المستوى
+        message:
+            other: الرسالة
+        pattern:
+            other: النمط
+        previous:
+            other: السابق
+        resource:
+            other: المورد
+        service:
+            other: الخدمة
+        share:
+            other: النسبة
+        span:
+            other: span
+        time:
+            other: الوقت
+        trace:
+            other: التتبع
+        warnings:
+            other: التحذيرات
+    help:
+        clear:
+            other: مسح الاستعلام
+        copy:
+            other: نسخ الرسالة أو معرّف التتبع أو رابط الويب
+        details:
+            other: إظهار التفاصيل أو إخفاؤها؛ J وK للتمرير
+        edit_filters:
+            other: إضافة عامل تصفية، تعديل الأخير، إزالة الأخير
+        ends:
+            other: الصف الأول، حيث تُتابَع السجلات الجديدة، أو الأخير
+        exclude:
+            other: استبعاد هذه الخدمة أو المستوى أو التتبع
+        group:
+            other: العد حسب الخدمة أو المستوى أو الفهرس
+        keep:
+            other: إبقاء هذه الخدمة أو المستوى أو التتبع فقط
+        open:
+            other: فتح التحديد في Rootly
+        other_tabs:
+            other: يُفتح الإعداد (s) وسجلات التصحيح (l) من علامات التبويب الأخرى.
+        pattern_logs:
+            other: عرض سجلات النمط المحدد
+        pause:
+            other: إيقاف مؤقت أو استئناف؛ تنتظر السجلات الجديدة أثناء الإيقاف
+        range:
+            other: نطاق زمني أقصر أو أطول
+        refresh:
+            other: تحديث الآن
+        rows:
+            other: الصف التالي أو السابق؛ بعد الأخير تُحمَّل السجلات الأقدم
+        save:
+            other: حفظ الاستعلام باسم
+        search:
+            other: تعديل الاستعلام؛ @الاسم يدرج استعلامًا محفوظًا
+        section:
+            other: 'العرض التالي أو السابق: السجلات، الأنماط، الأعداد'
+        wrap:
+            other: التفاف الرسائل الطويلة
+    list:
+        counts:
+            other: السجلات حسب {{.Field}} · الإجمالي {{.Count}}
+        logs:
+            other: 'الأحدث أولًا · الأخطاء: {{.Errors}} · التحذيرات: {{.Warnings}}'
+        patterns:
+            other: الأنماط الأكثر تكرارًا
+    notice:
+        browser_error:
+            other: 'تعذر فتح المتصفح: {{.Error}}'
+        buffer_full:
+            other: تعرض هذه الشاشة {{.Count}} سجل كحد أقصى. أضف عامل تصفية للبحث في وقت أقدم.
+        ignored_filters:
+            other: 'تتجاهل الأنماط عوامل التصفية هذه: {{.Filters}}'
+        loading_older:
+            other: جارٍ تحميل السجلات الأقدم...
+        missed:
+            other: تصل السجلات أسرع من تحميلها. أضف عامل تصفية لرؤيتها كلها.
+        no_query:
+            other: لا يمكن تحويل هذا الصف إلى استعلام.
+        no_value:
+            other: 'لا توجد في هذا الصف قيمة للتصفية: {{.Field}}'
+        nothing_to_copy:
+            other: لا يوجد ما يمكن نسخه في هذا الصف.
+        nothing_to_save:
+            other: ابحث عن شيء أولًا، ثم احفظ الاستعلام.
+        older_empty:
+            other: لا توجد سجلات بين {{.From}} و{{.To}}. مرّر مرة أخرى للبحث في وقت أقدم.
+        older_error:
+            other: 'تعذر تحميل السجلات الأقدم: {{.Error}}'
+        saved_query:
+            other: تم الحفظ. اكتب @{{.Name}} في البحث لاستخدامه.
+    rows:
+        other: '{{.Count}} صف'
+    section:
+        counts:
+            other: الأعداد
+        logs:
+            other: السجلات
+        patterns:
+            other: الأنماط
+    state:
+        every:
+            other: كل {{.Interval}}
+        live:
+            other: مباشر
+        new:
+            other: +{{.Count}} جديد
+        paused:
+            other: موقوف مؤقتًا
+        retrying:
+            other: إعادة المحاولة
+        stopped:
+            other: متوقف
+    title:
+        other: السجلات
+    too_small:
+        other: كبّر نافذة الطرفية لعرض السجلات.
+    updated:
+        other: آخر تحديث {{.Time}}
 setup:
     api_endpoint:
         other: نقطة نهاية API
