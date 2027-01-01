@@ -187,3 +187,44 @@ func TestLogsTabEndsWithTheLogin(t *testing.T) {
 		t.Error("the new login has no logs tab")
 	}
 }
+
+func TestLogoutRemovesTheLogsTab(t *testing.T) {
+	access := true
+	m := openLogs(t, newLogsModel(t, &access))
+	pending := m.checkLogsAccess()()
+	m = update(m, views.OAuthLogoutResultMsg{Error: "offline"})
+	if m.observability == nil {
+		t.Fatal("a failed logout removed the logs tab")
+	}
+	m = update(m, views.OAuthLogoutResultMsg{Success: true})
+	m = update(m, pending)
+	if m.observability != nil || m.activeTab != TabIncidents {
+		t.Error("kept the logs after the logout")
+	}
+	if m.checkLogsAccess() != nil {
+		t.Error("checked access without a login")
+	}
+	m = update(m, views.ConnectionSavedMsg{Success: true})
+	if m = update(m, m.checkLogsAccess()()); m.observability == nil {
+		t.Error("the new login has no logs tab")
+	}
+}
+
+func TestRefreshRemovesTheLogsTabWithoutAccess(t *testing.T) {
+	access := true
+	m := openLogs(t, newLogsModel(t, &access))
+	access = false
+	m, cmd := pressKey(m, "r")
+	batch, ok := cmd().(tea.BatchMsg)
+	if !ok {
+		t.Fatal("refresh did not check access")
+	}
+	for _, next := range batch {
+		if msg, ok := next().(LogsAccessMsg); ok {
+			m = update(m, msg)
+		}
+	}
+	if m.observability != nil || m.activeTab != TabIncidents {
+		t.Error("kept the logs tab without access")
+	}
+}

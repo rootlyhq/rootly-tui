@@ -60,6 +60,8 @@ type Model struct {
 	// Config and API
 	cfg       *config.Config
 	apiClient *api.Client
+	// loginEnded is true from a logout until the next login.
+	loginEnded bool
 
 	// Views
 	setup     views.SetupModel
@@ -439,6 +441,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case views.OAuthLogoutResultMsg:
 		m.setup, _ = m.setup.Update(msg)
+		if msg.Success {
+			m.endLogin()
+		}
 		return m, nil
 
 	case views.APIKeyValidatedMsg:
@@ -467,8 +472,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 				client, err := api.NewClient(cfg)
 				if err == nil {
-					m.closeObservability()
-					m.apiClient = client
+					m.startLogin(client)
 					m.screen = ScreenMain
 					m.initialLoading = true
 					return m, tea.Batch(m.spinner.Tick, m.loadData())
@@ -495,8 +499,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				}
 				client, err := api.NewClient(cfg)
 				if err == nil {
-					m.closeObservability()
-					m.apiClient = client
+					m.startLogin(client)
 					m.screen = ScreenMain
 					m.initialLoading = true
 					return m, tea.Batch(m.spinner.Tick, m.loadData())
@@ -907,7 +910,7 @@ func (m *Model) handleOAuthExpired(err error) bool {
 		m.cfg.ClearOAuthTokens()
 		_ = config.Save(m.cfg)
 	}
-	m.closeObservability()
+	m.endLogin()
 	m.screen = ScreenSetup
 	m.errorMsg = "Session expired — please login again"
 	m.setup = views.NewSetupModelWithConfig(m.cfg)
